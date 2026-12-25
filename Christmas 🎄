@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06162f"><title>Yuvraj Your Secret Santa</title>
+<style>
+:root{--ice:#9eeaff;--blue:#27aaff;--deep:#04142d}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#effaff;font-family:Georgia,serif;text-align:center;background:radial-gradient(ellipse at 50% 0%,#164b7b 0,#071d3b 42%,#020b1d 100%);overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.aurora{position:fixed;inset:-20% -30% auto;height:45vh;pointer-events:none;background:linear-gradient(110deg,transparent,#147db855,#8beaff22,transparent);filter:blur(38px);animation:aurora 9s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translateX(18%) rotate(-8deg);opacity:.5}}
+header{padding:22px 12px 8px;position:relative;z-index:1}.brand{font-size:clamp(27px,6vw,43px);color:#c8f4ff;text-shadow:0 0 12px #38bfff,0 0 32px #138bff;animation:titleGlow 2.8s ease-in-out infinite alternate}
+@keyframes titleGlow{to{text-shadow:0 0 22px #a9f4ff,0 0 44px #168fff}}
+.sub{font:10px Arial,sans-serif;letter-spacing:3px;color:#a9e8ff;margin:8px}
+main{width:min(94%,720px);margin:12px auto 35px;position:relative;z-index:1}.card{padding:clamp(16px,3.5vw,30px);border:1px solid #78dfff88;border-radius:25px;background:linear-gradient(150deg,#0b2b50ed,#04162ff5);box-shadow:0 15px 60px #0009,inset 0 0 35px #63d9ff12;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,#baf4ff88,transparent,#2c9fff88);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hero-scene{position:relative}.sleigh-trail{position:absolute;z-index:2;top:8%;left:5%;font-size:clamp(16px,3vw,27px);letter-spacing:10px;pointer-events:none;animation:trailFloat 3s ease-in-out infinite alternate}@keyframes trailFloat{to{transform:translate(16px,-8px);opacity:.45}}.hero{width:100%;max-width:570px;aspect-ratio:1.55;object-fit:cover;object-position:center 35%;border-radius:18px;border:1px solid #9deaff88;box-shadow:0 0 28px #169dff55;animation:heroFloat 5s ease-in-out infinite}
+@keyframes heroFloat{50%{transform:translateY(-5px);filter:brightness(1.08)}}
+h1{font-size:clamp(29px,6vw,45px);line-height:1.1;color:#d9f7ff;margin:12px 0;text-shadow:0 0 18px #43bfff55}
+h2{color:#bdeeff;font-size:24px;font-weight:normal}p{line-height:1.6;color:#d8efff}
+input{width:min(100%,380px);padding:14px;border-radius:12px;border:1px solid #9ce4ff;background:#eafaff;color:#102b46;font-size:17px;margin:12px 0}
+button{border:1px solid #d4f5ff;border-radius:13px;padding:14px 20px;background:linear-gradient(100deg,#1477b5,#35b5e9);color:#03203c;font-weight:bold;font-size:15px;cursor:pointer;box-shadow:0 0 16px #21aaff66;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.96)}button:hover{box-shadow:0 0 25px #65dfff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.screen{display:none;animation:screenIn .65s ease both}.screen.active{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.dice{font-size:100px;margin:12px auto;display:inline-block;filter:drop-shadow(0 0 18px #8ee4ff);transition:transform .3s}
+.rolling{animation:diceRoll .14s linear infinite}@keyframes diceRoll{0%{transform:rotate(-14deg) translateY(-4px)}50%{transform:rotate(16deg) translateY(3px) scale(.93)}100%{transform:rotate(-14deg) translateY(-4px)}}
+.scratch-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px;margin:18px auto}
+.scratch-option{display:block;padding:10px;border:1px solid #7dd9ff88;border-radius:15px;background:linear-gradient(145deg,#0b3760,#061b35);box-shadow:0 0 20px #2aaaff22}
+.scratch-option.selected{animation:cardReveal .7s ease both;box-shadow:0 0 28px #f6c85a88;border-color:#ffe39a;opacity:1;filter:none;transform:scale(1.025);position:relative;z-index:1}.scratch-option:not(.selected){opacity:.58;filter:saturate(.65)}.scratch-option:not(.selected) .scratch-wrap:after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:28px;background:#06182b55;pointer-events:none}.scratch-option.selected .scratch-wrap{box-shadow:0 0 22px #f6d57a99}
+@keyframes cardReveal{0%{opacity:0;transform:rotateY(80deg) scale(.8)}100%{opacity:1;transform:none}}
+.scratch-option>span{font:12px Arial;letter-spacing:2px;color:#d5f3ff}
+.scratch-wrap{position:relative;width:100%;height:150px;margin:8px auto 0;border-radius:13px;overflow:hidden;border:1px solid #b9eaff;background:linear-gradient(135deg,#e9faff,#8acbea);display:grid;place-items:center}
+.scratch-under{color:#073154;font-size:22px;font-weight:bold;padding:12px}
+.scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.hint{font:12px Arial;color:#bdeaff}
+.wheel-area{position:relative;width:min(76vw,320px);margin:22px auto}
+.pointer{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:32px;z-index:2;filter:drop-shadow(0 0 7px #fff)}
+#wheel{width:100%;display:block;filter:drop-shadow(0 0 22px #75d9ff77);transform:rotate(0deg)}
+.spin{animation:spin 4.8s cubic-bezier(.12,.78,.12,1) forwards}@keyframes spin{to{transform:rotate(var(--rotation))}}
+.message{max-width:560px;margin:18px auto;padding:24px;border-radius:16px;background:linear-gradient(140deg,#f0fbff,#c9eaff);color:#12324b;text-align:left;font-size:19px;line-height:1.7;box-shadow:0 0 28px #73dfff88}
+.message p em{font-style:italic;color:#080d14!important}.flash{animation:messageFlash 1.35s ease both}
+@keyframes messageFlash{0%{opacity:0;transform:scale(.65) rotateX(35deg);filter:blur(12px)}55%{opacity:1;transform:scale(1.05);filter:none;box-shadow:0 0 48px #8ce4ff}100%{transform:scale(1)}}
+.gift{font-size:80px;display:inline-block;animation:giftBounce 1.1s ease-in-out infinite alternate}
+@keyframes giftBounce{to{transform:translateY(-12px) rotate(7deg);filter:drop-shadow(0 0 20px #8ee4ff)}}
+footer{padding:18px;color:#b9eaff;font:11px Arial;letter-spacing:1px;position:relative;z-index:1}
+@media(max-width:430px){.scratch-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scratch-option{padding:6px}.scratch-wrap{height:108px}.scratch-under{font-size:15px}.scratch-option>span{font-size:10px;letter-spacing:1px}.message{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+.hero{animation:heroFloat 4.2s ease-in-out infinite,heroGlow 3.8s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes heroGlow{to{box-shadow:0 0 38px #6bdcffaa,0 0 75px #168bff55;filter:saturate(1.12) brightness(1.08)}}
+.card{animation:cardBreath 7s ease-in-out infinite}
+@keyframes cardBreath{50%{box-shadow:0 18px 72px #000b,0 0 32px #38bfff22,inset 0 0 45px #63d9ff20}}
+.dice{animation:diceIdle 2.8s ease-in-out infinite}
+@keyframes diceIdle{50%{transform:translateY(-7px) rotate(5deg);filter:drop-shadow(0 0 28px #baf4ff)}}
+.scratch-option.selected{animation:cardReveal .7s ease both,selectedPulse 2.2s ease-in-out infinite 0.7s}
+@keyframes selectedPulse{50%{box-shadow:0 0 38px #ffe39acc,0 0 58px #46caff55}}
+.message{border:2px solid #fff;box-shadow:0 0 35px #73dfffaa,0 12px 36px #0008}
+.message p em{color:#080d14!important;font-family:Georgia,serif;font-style:italic;font-weight:600;text-shadow:none}
+.wheel-area:after{content:"✦";position:absolute;top:8%;left:4%;color:#fff2a9;font-size:25px;animation:twinkle 1.4s ease-in-out infinite alternate;pointer-events:none}
+@keyframes twinkle{to{opacity:.25;transform:scale(.55) rotate(80deg)}}
+button{position:relative;overflow:hidden}
+button:before{content:"";position:absolute;top:-40%;left:-60%;width:35%;height:180%;background:#ffffff66;transform:skewX(-24deg);animation:buttonShine 4.8s ease-in-out infinite}
+@keyframes buttonShine{0%,65%{left:-60%}100%{left:140%}}
+#xmasSoundBtn{position:fixed;bottom:16px;right:16px;z-index:9999;padding:10px 14px;border-radius:999px;font-size:13px}
+</style></head><body>
+<canvas id="snow"></canvas><div class="aurora"></div>
+<header><div class="brand">❄ Yuvraj Your Secret Santa 🎅</div><div class="sub">A LITTLE WINTER MAGIC</div></header>
+<main><div class="card">
+<section id="s1" class="screen active">
+<div class="hero-scene"><span class="sleigh-trail">✨ ❄️ ✨</span><img class="hero" alt="Yuvraj as Santa riding a magical sleigh pulled by his black cat" src="data:image/webp;base64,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"></div>
+<h1>Merry Christmas, Yuvraj!</h1>
+<p>Type your name to roll the dice, scratch your card, spin the wheel, and open your Secret Santa note.</p>
+<input id="nameInput" placeholder="Enter your name" autocomplete="name"><br>
+<button id="startBtn" type="button">Begin Secret Santa</button>
+</section>
+<section id="s2" class="screen">
+<h2>Roll the Dice</h2><p id="diceGreeting"></p>
+<div id="dice" class="dice">🎲</div><br>
+<button id="rollBtn" type="button">Roll Dice</button>
+</section>
+<section id="s3" class="screen">
+<h2>Scratch Your Card</h2><p id="scratchText"></p>
+<div id="scratchOptions" class="scratch-options"></div>
+<button id="toWheelBtn" type="button" disabled>Continue to Spin Wheel</button>
+</section>
+<section id="s4" class="screen">
+<h2>Spin the Gift Wheel</h2><p>One final spin before your Christmas message.</p>
+<div class="wheel-area"><div class="pointer">▼</div><canvas id="wheel" width="320" height="320"></canvas></div>
+<button id="spinBtn" type="button">Spin Wheel</button>
+</section>
+<section id="s5" class="screen">
+<div class="gift">🎁</div><h2 id="finalTitle"></h2>
+<div id="messageBox" class="message"></div>
+<button id="replayBtn" type="button">Play Again</button>
+</section>
+</div></main>
+<footer>❄ MADE WITH WINTER MAGIC FOR YUVRAJ ❄</footer>
+
+<button id="xmasSoundBtn" type="button" aria-pressed="false">🔔 Play Merry Christmas Tune</button>
+
+<script>
+const canvas=document.getElementById("snow"),ctx=canvas.getContext("2d");
+let flakes=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();addEventListener("resize",resize);
+for(let i=0;i<110;i++)flakes.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:1.4+Math.random()*3.4,s:.6+Math.random()*1.8,d:(Math.random()-.5)*.8});
+(function drawSnow(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#e8f9ff";ctx.beginPath();for(const f of flakes){ctx.moveTo(f.x,f.y);ctx.arc(f.x,f.y,f.r,0,Math.PI*2);f.y+=f.s;f.x+=f.d+Math.sin(f.y*.02)*.35;if(f.y>canvas.height){f.y=-10;f.x=Math.random()*canvas.width}}ctx.fill();requestAnimationFrame(drawSnow)})();
+
+const screens={1:s1,2:s2,3:s3,4:s4,5:s5};
+let playerName="Yuvraj",chosenCard=1,scratched=false,wheelSpun=false;
+const show=n=>{Object.values(screens).forEach(s=>s.classList.remove("active"));screens[n].classList.add("active");scrollTo({top:0,behavior:"smooth"})};
+const diceFaces=["","⚀","⚁","⚂","⚃","⚄","⚅"];
+const cardGifts=["","Hot Cocoa & Marshmallows","Snowglobe Wish","Cozy Wool Socks","Starlight Bookmark","Gingerbread Tin","Northern Lights Pass"];
+
+startBtn.onclick=()=>{playerName=(nameInput.value||"").trim()||"Yuvraj";diceGreeting.textContent=`Ready, ${playerName}? Roll for your scratch card.`;show(2)};
+rollBtn.onclick=()=>{rollBtn.disabled=true;dice.classList.add("rolling");let t=0;const iv=setInterval(()=>{dice.textContent=diceFaces[1+Math.floor(Math.random()*6)];if((t+=90)>=950){clearInterval(iv);dice.classList.remove("rolling");chosenCard=1+Math.floor(Math.random()*6);dice.textContent=diceFaces[chosenCard];setTimeout(()=>{buildScratch();scratchText.textContent=`You rolled ${chosenCard} — only Card ${chosenCard} is unlocked! Scratch it to reveal your gift.`;show(3)},650)}} ,90)};
+
+function buildScratch(){
+  scratched=false;toWheelBtn.disabled=true;scratchOptions.innerHTML="";
+  for(let i=1;i<=6;i++){
+    const card=document.createElement("div");card.className="scratch-option"+(i===chosenCard?" selected":"");
+    const label=document.createElement("span");label.textContent=`CARD ${i}`;
+    const wrap=document.createElement("div");wrap.className="scratch-wrap";
+    const under=document.createElement("div");under.className="scratch-under";under.textContent=cardGifts[i];
+    const c=document.createElement("canvas");c.className="scratch";c.width=260;c.height=150;
+    wrap.append(under,c);card.append(label,wrap);scratchOptions.append(card);
+    if(i===chosenCard)setupScratch(c);
+  }
+}
+
+function setupScratch(c){
+  const g=c.getContext("2d");
+  const grad=g.createLinearGradient(0,0,c.width,c.height);
+  grad.addColorStop(0,"#d8f3ff");grad.addColorStop(.5,"#7bc8ee");grad.addColorStop(1,"#2b88c4");
+  g.fillStyle=grad;g.fillRect(0,0,c.width,c.height);
+  g.fillStyle="#062846";g.font="bold 20px Arial";g.textAlign="center";g.fillText("SCRATCH ME",c.width/2,c.height/2+7);
+  let down=false;
+  const pt=e=>{const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*c.width/r.width,(t.clientY-r.top)*c.height/r.height]};
+  const scratchAt=e=>{if(!down)return;e.preventDefault();const[x,y]=pt(e);g.globalCompositeOperation="destination-out";g.beginPath();g.arc(x,y,24,0,Math.PI*2);g.fill();check()};
+  const check=()=>{const d=g.getImageData(0,0,c.width,c.height).data;let clear=0;for(let i=3;i<d.length;i+=16)if(d[i]<128)clear++;if(clear/(d.length/16)>.42&&!scratched){scratched=true;c.style.transition="opacity .5s";c.style.opacity=0;setTimeout(()=>c.remove(),500);toWheelBtn.disabled=false}};
+  c.addEventListener("pointerdown",e=>{down=true;scratchAt(e)});addEventListener("pointerup",()=>down=false);c.addEventListener("pointermove",scratchAt);
+  c.addEventListener("touchstart",e=>{down=true;scratchAt(e)},{passive:false});addEventListener("touchend",()=>down=false);c.addEventListener("touchmove",scratchAt,{passive:false});
+}
+
+toWheelBtn.onclick=()=>{wheelSpun=false;spinBtn.disabled=false;wheel.classList.remove("spin");wheel.style.transform="rotate(0deg)";drawWheel(0);show(4)};
+const slices=["Joy","Peace","Warmth","Wonder","Kindness","Magic"];
+function drawWheel(deg){
+  const w=wheel.getContext("2d"),cx=160,cy=160,r=150;w.clearRect(0,0,320,320);
+  slices.forEach((s,i)=>{const a=i*Math.PI/3,b=a+Math.PI/3;w.beginPath();w.moveTo(cx,cy);w.arc(cx,cy,r,a,b);w.closePath();w.fillStyle=i%2?"#1978b8":"#8cd9f8";w.fill();w.lineWidth=2;w.strokeStyle="#e9faff";w.stroke();w.save();w.translate(cx,cy);w.rotate(a+Math.PI/6);w.fillStyle=i%2?"#effaff":"#062846";w.font="bold 16px Arial";w.textAlign="right";w.fillText(s,r-16,6);w.restore()});
+  w.beginPath();w.arc(cx,cy,22,0,Math.PI*2);w.fillStyle="#fff";w.fill();w.fillStyle="#0b3a63";w.font="bold 12px Arial";w.textAlign="center";w.fillText("GO",cx,cy+4);
+}
+drawWheel(0);
+spinBtn.onclick=()=>{if(wheelSpun)return;wheelSpun=true;spinBtn.disabled=true;const rot=1800+Math.floor(Math.random()*360);wheel.style.setProperty("--rotation",rot+"deg");wheel.classList.add("spin");setTimeout(()=>{finalTitle.textContent=`Merry Christmas, ${playerName}!`;messageBox.innerHTML=`<p>Dear <em>${playerName}</em>,</p><p>May this winter bring calm mornings, bright laughter, and the quiet magic of <strong>${cardGifts[chosenCard]}</strong>. Wishing you a season full of warmth and a joyful New Year ahead.</p><p>— <em>Your Secret Santa</em> ❄️</p>`;messageBox.classList.remove("flash");void messageBox.offsetWidth;messageBox.classList.add("flash");show(5)},5050)};
+replayBtn.onclick=()=>{rollBtn.disabled=false;dice.textContent="🎲";show(1)};
+
+(() => {
+  const notes = [
+    [392.00, 0.45], [523.25, 0.45], [523.25, 0.22], [587.33, 0.22],
+    [523.25, 0.22], [493.88, 0.22], [440.00, 0.45], [440.00, 0.45],
+    [587.33, 0.45], [587.33, 0.22], [659.25, 0.22], [587.33, 0.22],
+    [523.25, 0.22], [493.88, 0.45], [392.00, 0.45], [392.00, 0.45],
+    [659.25, 0.45], [659.25, 0.22], [698.46, 0.22], [659.25, 0.22],
+    [587.33, 0.22], [523.25, 0.45], [440.00, 0.45], [392.00, 0.22],
+    [392.00, 0.22], [440.00, 0.45], [587.33, 0.45], [493.88, 0.45],
+    [523.25, 0.90]
+  ];
+  let ctxAudio = null, playing = false, stopFlag = false;
+  const btn = document.getElementById("xmasSoundBtn");
+
+  function playTone(freq, duration, startTime) {
+    const osc = ctxAudio.createOscillator();
+    const gain = ctxAudio.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, startTime);
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.16, startTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.connect(gain);
+    gain.connect(ctxAudio.destination);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.03);
+  }
+
+  async function playMelody() {
+    if (playing) return;
+    playing = true;
+    stopFlag = false;
+    btn.textContent = "⏹ Stop Tune";
+    btn.setAttribute("aria-pressed", "true");
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    ctxAudio = ctxAudio || new AudioCtx();
+    if (ctxAudio.state === "suspended") await ctxAudio.resume();
+
+    while (!stopFlag) {
+      let t = ctxAudio.currentTime + 0.05;
+      for (const [freq, dur] of notes) {
+        if (stopFlag) break;
+        playTone(freq, dur * 0.92, t);
+        t += dur;
+      }
+      const totalMs = notes.reduce((s, [, d]) => s + d, 0) * 1000 + 600;
+      await new Promise((r) => setTimeout(r, totalMs));
+    }
+
+    playing = false;
+    btn.textContent = "🔔 Play Merry Christmas Tune";
+    btn.setAttribute("aria-pressed", "false");
+  }
+
+  btn.addEventListener("click", () => {
+    if (playing) {
+      stopFlag = true;
+      btn.textContent = "🔔 Play Merry Christmas Tune";
+      btn.setAttribute("aria-pressed", "false");
+    } else {
+      playMelody();
+    }
+  });
+})();
+</script></body></html>
